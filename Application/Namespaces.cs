@@ -1,0 +1,14 @@
+﻿global using Domain.Entities;
+global using PaypalServerSdk.Standard.Http.Response;
+global using PaypalServerSdk.Standard.Models;
+global using Application.Interfaces;
+global using Domain.Interfaces;
+global using System.Text.RegularExpressions;
+global using Application.DTO;
+global using Microsoft.IdentityModel.Tokens;
+global using System.IdentityModel.Tokens.Jwt;
+global using System.Security.Claims;
+global using System.Text;
+global using System.Security.Cryptography;
+global using Microsoft.Extensions.Configuration;
+global using Application.Exceptions;

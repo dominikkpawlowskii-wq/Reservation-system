@@ -1,0 +1,12 @@
+﻿global using Microsoft.EntityFrameworkCore;
+global using Domain.Entities;
+global using Application.Interfaces;
+global using PaypalServerSdk.Standard;
+global using PaypalServerSdk.Standard.Authentication;
+global using PaypalServerSdk.Standard.Http.Response;
+global using PaypalServerSdk.Standard.Models;
+global using System.Globalization;
+global using PaypalServerSdk.Standard.Controllers;
+global using Microsoft.Extensions.Logging;
+global using Domain.Interfaces;
+global using Application.DTO;

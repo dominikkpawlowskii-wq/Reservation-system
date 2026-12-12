@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Reservation.Views.SettingPage"
+             xmlns:customView="clr-namespace:Reservation.CustomView"
+             xmlns:viewModel="clr-namespace:Reservation.ViewModels"
+             x:DataType="viewModel:SettingViewModel"
+             Title="{Binding Title}"         
+             Shell.TabBarIsVisible="False"
+             Style="{DynamicResource navBarBackgroundColorStyle}">
+
+    <ScrollView Padding="10" VerticalOptions="Start">
+        <Grid RowDefinitions="*">
+            <customView:SettingItem Grid.Row="0"
+                            Text="Ciemny motyw"
+                            IsToggled="{Binding IsToggled}"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>

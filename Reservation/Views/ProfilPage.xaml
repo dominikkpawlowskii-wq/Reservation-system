@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModel="clr-namespace:Reservation.ViewModels"
+             xmlns:customView="clr-namespace:Reservation.CustomView"
+             x:Class="Reservation.Views.ProfilPage"
+             Title="Profil"
+             x:DataType="viewModel:ProfilViewModel"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             Style="{DynamicResource navBarBackgroundColorStyle}">
+
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*,auto,auto" Padding="10">
+            <Label Text="{Binding Title}" VerticalOptions="Center" FontAttributes="Bold" FontSize="25" Style="{DynamicResource labelStyle}"/>
+            <Image Style="{DynamicResource walletStyle}" Grid.Column="1" HorizontalOptions="End"/>
+            <Label Text="{Binding AccountInfo.NumberOfPoints, StringFormat='{0} pkt'}" Grid.Column="2" HorizontalOptions="Start" VerticalOptions="Center" FontSize="20" Style="{DynamicResource labelStyle}"/>
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid RowDefinitions="*,2,80">
+        <ScrollView Grid.Row="0" Orientation="Vertical">
+            <Grid RowDefinitions="100,62,62,62" ColumnDefinitions="*">
+
+                <HorizontalStackLayout Grid.Row="0" Spacing="10">
+                    <toolkit:AvatarView ImageSource="user_icon.png" HeightRequest="100" WidthRequest="90" BorderWidth="0"/>
+                    <Label Text="{Binding AccountInfo.FullName}" Style="{DynamicResource profilLabelsStyle}"/>
+                </HorizontalStackLayout>
+
+                <customView:MenuItem Grid.Row="1"
+                    Grid.ColumnSpan="3"
+                    Icon="setting_icon.png"
+                    Text="Ustawienia"
+                    Command="{Binding x:DataType='viewModel:AboutViewModel:ProfilViewModel',Source={RelativeSource AncestorType={x:Type viewModel:ProfilViewModel}}, Path=GoToSettingPageCommand}"/>
+
+                
+
+                <customView:MenuItem Grid.Row="2"
+                                     Grid.ColumnSpan="3"
+                                     Icon="data_account_icon.png"
+                                     Text="Moje dane"
+                                     Command="{Binding x:DataType='viewModel:ProfilViewModel',Source={RelativeSource AncestorType={x:Type viewModel:ProfilViewModel}}, Path=GoToMyDataPageCommand}"/> 
+
+                <customView:MenuItem Grid.Row="3"
+                                     Grid.ColumnSpan="3"
+                                     Icon="about_icon.png"
+                                     Text="O aplikacji"
+                                     Command="{Binding x:DataType='viewModel:ProfilViewModel',Source={RelativeSource AncestorType={x:Type viewModel:ProfilViewModel}}, Path=GoToAboutPageCommand}"/>
+
+            </Grid>
+
+        </ScrollView>
+        <BoxView Style="{DynamicResource boxViewStyle}" HeightRequest="2" Grid.Row="1" VerticalOptions="End" Grid.ColumnSpan="3"/>
+        <Button  Margin="10" VerticalOptions="End" Grid.Row="2" Text="Wyloguj się" CornerRadius="50" Grid.ColumnSpan="3" BorderWidth="2" Command="{Binding LoginOutCommand}" Style="{DynamicResource buttonStyle}" FontAttributes="Bold"/>
+    </Grid>
+    
+</ContentPage>

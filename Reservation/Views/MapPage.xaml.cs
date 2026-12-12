@@ -1,0 +1,16 @@
+namespace Reservation.Views;
+
+public partial class MapPage : ContentPage
+{
+
+	public MapPage(MapViewModel mapViewModel)
+	{
+		InitializeComponent();
+		BindingContext = mapViewModel;
+	}
+
+    protected async override void OnAppearing()
+    {
+        base.OnAppearing();
+    }
+}

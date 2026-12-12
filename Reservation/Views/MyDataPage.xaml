@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Reservation.Views.MyDataPage"
+             xmlns:viewModel="clr-namespace:Reservation.ViewModels"
+             x:DataType="viewModel:MyDataViewModel"
+             Title="Informacje"
+             Style="{DynamicResource navBarBackgroundColorStyle}"
+             Shell.TabBarIsVisible="False">
+
+    <Border StrokeShape="20" Style="{DynamicResource detailBorderStyle}" HorizontalOptions="Fill" VerticalOptions="Fill">
+        <Grid RowDefinitions="60,80,120,80">
+
+            <Grid Grid.Row="0" ColumnDefinitions="*" RowDefinitions="*,2">
+                <Label Padding="10" Text="Moje dane" FontAttributes="Bold" Grid.Column="0" VerticalOptions="Center" Style="{DynamicResource labelStyle}"/>
+                <BoxView Style="{DynamicResource boxViewStyle}" Grid.Row="1"/>
+            </Grid>
+
+            <Grid Grid.Row="1" RowDefinitions="*,*,2" ColumnDefinitions="*" Padding="10">
+                <Label Text="Imie i Nazwisko" Grid.ColumnSpan="2" Style="{DynamicResource labelStyle}"/>
+                <Label Grid.Row="1" Text="{Binding AccountInfo.FullName}" Style="{DynamicResource labelStyle}"/>
+                <BoxView Style="{DynamicResource boxViewStyle}" Grid.Row="2"/>
+            </Grid>
+
+            <Grid RowDefinitions="*,*,*,*,2" Grid.Row="2" Padding="10">
+                <Label Text="Numer Telefonu" />
+                <Label Grid.Row="1" Text="{Binding AccountInfo.Telephone}" TextColor="Black"/>
+                <Label Text="Adres Email" Grid.Row="2" Style="{DynamicResource labelStyle}"/>
+                <Label Grid.Row="3" Text="{Binding AccountInfo.Email}" Style="{DynamicResource labelStyle}"/>
+                <BoxView Style="{DynamicResource boxViewStyle}" Grid.Row="4"/>
+            </Grid>
+            
+            <Grid RowDefinitions="*,*,2" Grid.Row="3" ColumnDefinitions="*" Padding="10">
+                <Label Text="Dodatkowe dane" Grid.ColumnSpan="2" FontAttributes="Bold" FontSize="15" Style="{DynamicResource labelStyle}"/>
+                <Label Grid.Row="1" Style="{DynamicResource labelStyle}">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Punkty:"/>
+                            <Span Text="{Binding AccountInfo.NumberOfPoints}" Grid.Row="1" Grid.Column="1"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                
+                <BoxView Grid.Row="2" Style="{DynamicResource boxViewStyle}"/>
+            </Grid>
+            
+
+        </Grid>
+    </Border>
+</ContentPage>
